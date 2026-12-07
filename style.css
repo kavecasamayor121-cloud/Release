@@ -1,0 +1,218 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #050505;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+
+    background:
+        url("balthazar.jpg")
+        center center / cover no-repeat;
+
+    filter: brightness(0.45);
+    transform: scale(1.03);
+    z-index: -2;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,0.95),
+            rgba(0,0,0,0.55),
+            rgba(0,0,0,0.85)
+        );
+
+    z-index: -1;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.status {
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 10px 20px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+    background: rgba(0,0,0,0.4);
+}
+
+.status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #ff3030;
+    border-radius: 50%;
+    margin-right: 8px;
+    box-shadow: 0 0 10px red;
+}
+
+h1 {
+    font-size: clamp(55px, 11vw, 115px);
+    font-weight: 900;
+    letter-spacing: 12px;
+
+    text-shadow:
+        0 0 15px rgba(255,255,255,0.2),
+        0 0 40px rgba(180,0,0,0.5);
+}
+
+.subtitle {
+    font-size: 13px;
+    letter-spacing: 7px;
+    color: #ccc;
+    margin-top: 10px;
+}
+
+.release-info {
+    margin-top: 55px;
+}
+
+.release-info p {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #aaa;
+}
+
+.release-info h2 {
+    font-size: clamp(23px, 4vw, 38px);
+    margin: 15px 0;
+    letter-spacing: 3px;
+}
+
+.release-info span {
+    font-size: 12px;
+    color: #aaa;
+    letter-spacing: 2px;
+}
+
+.countdown {
+    display: flex;
+    gap: 15px;
+    margin-top: 40px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.time-box {
+    width: 115px;
+    height: 115px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(10,10,10,0.75);
+    border: 1px solid rgba(255,255,255,0.2);
+
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+.time-box:hover {
+    border-color: #a90000;
+    box-shadow: 0 0 20px rgba(180,0,0,0.3);
+}
+
+.time-box span {
+    font-size: 38px;
+    font-weight: bold;
+}
+
+.time-box small {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #999;
+    margin-top: 8px;
+}
+
+.released {
+    margin-top: 40px;
+}
+
+.released h2 {
+    font-size: 30px;
+    letter-spacing: 3px;
+    color: #ff3333;
+}
+
+.released p {
+    margin: 15px 0 25px;
+    color: #ccc;
+}
+
+.released a {
+    display: inline-block;
+    padding: 18px 35px;
+    background: #a90000;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 3px;
+    transition: 0.3s;
+}
+
+.released a:hover {
+    background: #e00000;
+    box-shadow: 0 0 30px rgba(255,0,0,0.5);
+    transform: translateY(-3px);
+}
+
+.hidden {
+    display: none;
+}
+
+.footer {
+    position: absolute;
+    bottom: 25px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #777;
+}
+
+@media (max-width: 500px) {
+    h1 {
+        letter-spacing: 5px;
+    }
+
+    .time-box {
+        width: 75px;
+        height: 85px;
+    }
+
+    .time-box span {
+        font-size: 27px;
+    }
+
+    .countdown {
+        gap: 8px;
+    }
+
+    .subtitle {
+        letter-spacing: 3px;
+    }
+}
